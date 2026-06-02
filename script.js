@@ -5,16 +5,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('mainNav');
 
   if (toggle && nav) {
+    const setMenuOpen = open => {
+      toggle.classList.toggle('active', open);
+      nav.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
+    };
+
     toggle.addEventListener('click', () => {
-      toggle.classList.toggle('active');
-      nav.classList.toggle('open');
+      setMenuOpen(!nav.classList.contains('open'));
     });
 
     nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        toggle.classList.remove('active');
-        nav.classList.remove('open');
-      });
+      link.addEventListener('click', () => setMenuOpen(false));
     });
   }
 
