@@ -1,0 +1,11 @@
+# Normalize line endings to LF in the repository (works with GitHub Desktop on Windows).
+* text=auto eol=lf
+
+# Binary assets — do not modify line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
